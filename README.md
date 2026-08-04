@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyChinaShopper
 
-## Getting Started
+Marketing site for MyChinaShopper — Next.js 16, React 19, Tailwind v4, TypeScript.
+One page, fully static, no database.
 
-First, run the development server:
+## Running it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run lint    # lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Changing the words
 
-## Learn More
+**Almost everything you'd want to edit lives in [`src/content/site.ts`](src/content/site.ts)** —
+copy, prices, contact details, services, projects, FAQs. You don't need to
+touch any other file to change what the site says.
 
-To learn more about Next.js, take a look at the following resources:
+A few things in that file are deliberately flagged:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `projects` — seeded from the AI-drafted brief. **Delete any that aren't real
+  jobs.** The section hides itself if the list is empty.
+- `consultations` — the prices are placeholders. Set them, or set
+  `price: null` on a tier to show "Request pricing" instead.
+- `contact.tiktok` / `contact.linkedin` — `null` until you paste the real URLs.
+  Any social link left `null` is hidden rather than rendered dead.
+- `SITE_URL` — set this to the real domain once you have one. It feeds the SEO
+  tags and the sitemap.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Adding images
 
-## Deploy on Vercel
+The site is built to look intentional without photography: empty image slots
+render as a quiet branded panel rather than a broken frame.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+To add a real photo:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Drop the file into `public/images/`.
+2. Point at it from `site.ts` — e.g. `image: "/images/foshan-factory.jpg"`.
+
+Compress before committing (a 4MB phone photo will slow the page down). Aim
+for under 300KB per image.
+
+## Structure
+
+```
+src/
+  app/          layout, page, globals.css, sitemap, robots
+  components/   one file per section of the page
+  content/      site.ts — all copy and config
+docs/
+  brief-original.md   the original AI-drafted brief, for reference
+  launch-plan.md      what shipped in v1, what's deferred, and why
+```
+
+## Deploying
+
+Push to GitHub, import the repo at [vercel.com/new](https://vercel.com/new),
+accept the defaults. Free tier is plenty for this. Add the custom domain in
+Vercel's project settings once the domain is bought.
