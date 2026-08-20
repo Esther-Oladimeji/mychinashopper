@@ -20,10 +20,10 @@ export const contact = {
   email: "mychinashopper@gmail.com",
   instagram: "https://www.instagram.com/mychina_shopper/",
   instagramHandle: "@mychina_shopper",
-  // TODO: paste the real TikTok and LinkedIn URLs. Any link left as null is
-  // hidden from the site automatically rather than rendering as a dead link.
-  tiktok: null as string | null,
-  tiktokHandle: "@mychina_shopper",
+  tiktok: "https://www.tiktok.com/@mychinashopper" as string | null,
+  tiktokHandle: "@mychinashopper",
+  // TODO: paste the real LinkedIn URL. Any link left as null is hidden from
+  // the site automatically rather than rendering as a dead link.
   linkedin: null as string | null,
   /** Where we're based. Specific beats vague — it's the whole point. */
   base: "Guangzhou, China",

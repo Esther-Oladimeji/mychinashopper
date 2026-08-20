@@ -59,8 +59,30 @@ docs/
   launch-plan.md      what shipped in v1, what's deferred, and why
 ```
 
+## Featured videos
+
+TikTok posts play inline on the site. To feature one, copy the post URL from
+the address bar and paste it into `featuredVideos` in
+[`src/content/videos.ts`](src/content/videos.ts) with a short title.
+
+Instagram blocks other sites from embedding its posts (`X-Frame-Options:
+DENY`), so Instagram links render as cards that open the post on Instagram
+instead. Prefer TikTok for anything you want people to watch without leaving.
+
+Short `vm.tiktok.com` links don't work — open one and copy the full
+`www.tiktok.com/@handle/video/123...` URL.
+
 ## Deploying
 
-Push to GitHub, import the repo at [vercel.com/new](https://vercel.com/new),
-accept the defaults. Free tier is plenty for this. Add the custom domain in
-Vercel's project settings once the domain is bought.
+Netlify, as a static site. Push to GitHub, then in Netlify: **Add new site →
+Import an existing project**, pick the repo, and accept the detected settings —
+[`netlify.toml`](netlify.toml) already pins the build command and Node version.
+
+Add the custom domain under **Domain management** once the domain is bought,
+and set `SITE_URL` in `src/content/site.ts` to match.
+
+## For AI agents
+
+[`AGENTS.md`](AGENTS.md) has the project context — what the business is, which
+claims are verified, the conventions, and the traps. Most coding agents read it
+automatically; if yours doesn't, point it there.

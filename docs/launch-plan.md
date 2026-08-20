@@ -35,7 +35,7 @@ corporate language does.
 | **Resources centre** | Every item was "coming soon". A page of coming-soon cards reads as an empty shop. |
 | **Market Explorer** | The best idea in the brief, but it's a content project. Seven cards linking nowhere is worse than not having it. Ship in v2 behind two or three real city guides. |
 | **Industries as its own section** | Twelve categories reads as "we'll do anything". Cut to six, folded into the services grid. |
-| **TikTok / Instagram embeds** | Slow, flaky, and they need specific post URLs. Links out instead, for now. |
+| **Instagram embeds** | Instagram sends `X-Frame-Options: DENY` on its embed routes, so its posts can't render inside another site at all. Instagram entries link out instead. TikTok embeds *are* in — see below. |
 | **Nav items 6 and 7** | Seven tabs over one page of content oversells. Five. |
 
 ## What was added
@@ -49,14 +49,39 @@ corporate language does.
   question behind most enquiries.
 - **Structured data.** `ProfessionalService` and `FAQPage` JSON-LD, plus a
   sitemap and robots.txt.
+- **Live TikTok embeds** in Inside China, lazy-mounted so they cost nothing
+  until the visitor scrolls near them. Two real posts are wired up; add more by
+  pasting URLs into `src/content/videos.ts`.
+
+## What the TikTok account changed
+
+The v1 positioning was drawn from Instagram (~34 followers), which suggested a
+business at the very beginning. The TikTok account tells a different story:
+~1,537 followers and 17.7K likes, a bio claiming **8+ years in China**, a Lagos
+address at 17 Favour Plaza, Aspamda Trade Fair, and a linked business (Ukuibo
+Group / ukuibovisa.com).
+
+**None of that is on the site yet**, because it was read off a public profile
+rather than confirmed by the owners. Each item is worth more than most of the
+copy currently on the page:
+
+- "8+ years in China" is a stronger credibility line than anything in the hero.
+- A Lagos address means a Nigerian buyer can walk into a real office. For an
+  audience whose main fear is being scammed, that may be the single most
+  persuasive fact available — but publishing an address is a real-world
+  commitment and needs an explicit yes.
+- The Ukuibo visa connection may be a useful adjacent service, or a distraction
+  from a focused sourcing pitch. That's a positioning call for the owners.
+
+Confirm these, then work them in.
 
 ## Before you go live
 
 1. **Prune `projects` in `src/content/site.ts`.** Delete every entry that isn't
    a real job. This matters more than anything else on this list.
 2. **Set the consultation prices.** They're placeholders right now.
-3. **Add the TikTok and LinkedIn URLs** (or leave them `null` — they hide
-   themselves).
+3. **Add the LinkedIn URL** (or leave it `null` — it hides itself). TikTok is
+   already wired up.
 4. **Confirm the WhatsApp number** `+86 191 2286 9260` is the one to publish.
 5. **Set `SITE_URL`** to the real domain.
 
@@ -66,6 +91,5 @@ corporate language does.
 2. Market Explorer, once there's real content behind each city.
 3. The China Scholarship Guide as a proper lead magnet with email capture.
 4. Two or three real project write-ups with photos, as case studies.
-5. Selected TikTok embeds in Inside China.
-6. Cal.com booking for consultations.
-7. A contact form as an alternative to WhatsApp, for buyers who prefer email.
+5. Cal.com booking for consultations.
+6. A contact form as an alternative to WhatsApp, for buyers who prefer email.

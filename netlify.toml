@@ -1,0 +1,11 @@
+# Netlify picks Next.js up automatically; this pins it so the build doesn't
+# depend on auto-detection.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "22"

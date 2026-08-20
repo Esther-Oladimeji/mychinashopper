@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useInView } from "./useInView";
 
 /**
  * Fades content up as it scrolls into view.
  *
  * `as` lets the revealed element be the real semantic element (e.g. an `li`
- * inside a list) instead of an extra wrapper div. Falls back to fully visible
- * with JS disabled or reduced motion — see `.reveal` in globals.css.
+ * inside a list) instead of an extra wrapper div. Content is never left
+ * hidden: see `useInView` for the fallbacks, and `.reveal` in globals.css for
+ * the no-JS and reduced-motion cases.
  */
 export default function Reveal({
   children,
@@ -21,30 +22,16 @@ export default function Reveal({
   className?: string;
   as?: "div" | "li" | "article" | "section";
 }) {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.dataset.visible = "true";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  const { ref, inView } = useInView<HTMLElement>({
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px 0px",
+  });
 
   return (
     <Tag
       ref={ref as React.Ref<never>}
       className={`reveal ${className}`}
+      data-visible={inView ? "true" : undefined}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}
