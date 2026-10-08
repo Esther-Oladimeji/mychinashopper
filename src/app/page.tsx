@@ -42,11 +42,11 @@ export default function Home() {
 
       <main className="flex-1">
         <Hero />
-        <About />
         <Services />
-        <HowItWorks />
-        <Projects />
         <InsideChina />
+        <HowItWorks />
+        <About />
+        <Projects />
         <Consultation />
         <Faq />
         <Contact />

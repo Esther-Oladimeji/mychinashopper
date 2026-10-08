@@ -36,8 +36,8 @@ export const whatsappLink = (
 
 export const nav = [
   { label: "Services", href: "#services" },
-  { label: "How It Works", href: "#how-it-works" },
   { label: "Inside China", href: "#inside-china" },
+  { label: "How It Works", href: "#how-it-works" },
   { label: "Consultation", href: "#consultation" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -163,8 +163,12 @@ export const projects = [
 ];
 
 export const insideChina = {
-  heading: "Inside China",
-  body: "We document what we see — market walkthroughs, factory visits, product spotlights, and the scams to watch for. It's the closest thing to being here yourself.",
+  eyebrow: "Proof from the ground",
+  heading: "See what we see in China",
+  body: "We document market walkthroughs, factory visits, product spotlights, and the scams to watch for. It helps you judge suppliers with evidence, not guesswork.",
+  featuredLabel: "Featured from TikTok",
+  moreLabel: "More from China",
+  ctaLabel: "Watch more on TikTok",
   topics: [
     "Market walkthroughs",
     "Factory visits",

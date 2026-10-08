@@ -2,12 +2,13 @@ import { contact, insideChina } from "@/content/site";
 import { featuredVideos, resolveVideos } from "@/content/videos";
 import { InstagramIcon, TikTokIcon } from "./Icons";
 import Reveal from "./Reveal";
-import { Section } from "./ui";
+import { Button, Section } from "./ui";
 import VideoWall from "./VideoWall";
 
 export default function InsideChina() {
   const videos = resolveVideos(featuredVideos);
   const hasVideos = videos.length > 0;
+  const [featuredVideo, ...supportingVideos] = videos;
 
   const socials = [
     contact.tiktok && {
@@ -31,7 +32,7 @@ export default function InsideChina() {
 
   const intro = (
     <>
-      <p className="eyebrow mb-4">Inside China</p>
+      <p className="eyebrow mb-4">{insideChina.eyebrow}</p>
       <h2 className="font-display text-4xl sm:text-5xl text-ink text-balance">
         {insideChina.heading}
       </h2>
@@ -81,16 +82,40 @@ export default function InsideChina() {
   // Without, we fall back to the two-column intro + topic grid.
   if (hasVideos) {
     return (
-      <Section id="inside-china">
-        <Reveal className="max-w-2xl">{intro}</Reveal>
+      <Section id="inside-china" className="bg-paper-warm">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            {intro}
 
-        <Reveal delay={120} className="mt-14">
-          <VideoWall videos={videos} />
-        </Reveal>
+            {contact.tiktok && (
+              <div className="mt-10">
+                <Button href={contact.tiktok} external variant="outline">
+                  {insideChina.ctaLabel}
+                </Button>
+              </div>
+            )}
+          </Reveal>
 
-        <Reveal delay={80} className="mt-14">
+          <Reveal delay={120} className="lg:col-span-7">
+            <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand">
+              {insideChina.featuredLabel}
+            </p>
+            <VideoWall videos={[featuredVideo]} compact />
+          </Reveal>
+        </div>
+
+        <Reveal delay={80} className="mt-16">
           {topicGrid}
         </Reveal>
+
+        {supportingVideos.length > 0 && (
+          <Reveal delay={120} className="mt-16">
+            <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-brand">
+              {insideChina.moreLabel}
+            </p>
+            <VideoWall videos={supportingVideos} compact />
+          </Reveal>
+        )}
       </Section>
     );
   }
