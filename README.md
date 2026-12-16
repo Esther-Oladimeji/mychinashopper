@@ -86,3 +86,10 @@ and set `SITE_URL` in `src/content/site.ts` to match.
 [`AGENTS.md`](AGENTS.md) has the project context — what the business is, which
 claims are verified, the conventions, and the traps. Most coding agents read it
 automatically; if yours doesn't, point it there.
+
+## Scholarship ebook
+
+The landing page is /scholarship-book. Its copy and checkout setting live in
+[src/content/scholarship-book.ts](src/content/scholarship-book.ts). Keep the
+checkout URL null until there is an approved HTTPS checkout link. Only the free
+sample PDF and the cover image belong in public; deliver the paid PDF separately.

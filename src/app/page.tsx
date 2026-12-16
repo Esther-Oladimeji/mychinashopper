@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { scholarshipBook } from "@/content/scholarship-book";
 import About from "@/components/About";
 import Consultation from "@/components/Consultation";
 import Contact from "@/components/Contact";
@@ -42,6 +44,14 @@ export default function Home() {
 
       <main className="flex-1">
         <Hero />
+        <aside className="border-y border-rule bg-brand-soft">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
+            <p className="max-w-xl text-sm/6 text-ink">{scholarshipBook.homeIntro}</p>
+            <Link href={scholarshipBook.href} className="inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4">
+              {scholarshipBook.label} <span aria-hidden="true" className="ml-2">→</span>
+            </Link>
+          </div>
+        </aside>
         <Services />
         <InsideChina />
         <HowItWorks />

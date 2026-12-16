@@ -38,7 +38,7 @@ export default function Header() {
             <Logo />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {nav.map((item) => (
               <a
                 key={item.href}
@@ -89,7 +89,7 @@ export default function Header() {
       <div
         id="mobile-nav"
         className={`lg:hidden overflow-hidden border-t border-rule bg-white transition-[max-height,opacity] duration-300 ${
-          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <Container>
