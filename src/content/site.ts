@@ -11,6 +11,8 @@
  */
 
 /** Change this once you buy a domain. Used for SEO tags and the sitemap. */
+import { scholarshipBook } from "./scholarship-book";
+
 export const SITE_URL = "https://mychinashopper.com";
 
 export const contact = {
@@ -40,6 +42,7 @@ export const nav = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "Consultation", href: "#consultation" },
   { label: "FAQ", href: "#faq" },
+  { label: scholarshipBook.label, href: scholarshipBook.href },
 ];
 
 export const hero = {
